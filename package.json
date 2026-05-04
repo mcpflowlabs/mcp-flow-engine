@@ -1,0 +1,39 @@
+{
+  "name": "@mcpflowlabs/mcp-flow-engine",
+  "version": "0.1.0",
+  "description": "Portable workflow execution engine for MCP-Flow.",
+  "type": "module",
+  "main": "./dist/index.js",
+  "types": "./dist/index.d.ts",
+  "repository": {
+    "type": "git",
+    "url": "git+https://github.com/mcpflowlabs/mcp-flow-engine.git"
+  },
+  "publishConfig": {
+    "registry": "https://npm.pkg.github.com"
+  },
+  "exports": {
+    ".": {
+      "types": "./dist/index.d.ts",
+      "import": "./dist/index.js"
+    }
+  },
+  "files": [
+    "dist"
+  ],
+  "scripts": {
+    "build": "tsc -p tsconfig.json",
+    "clean": "Remove-Item -Recurse -Force dist -ErrorAction SilentlyContinue",
+    "test": "pnpm run build && node test/run-tests.mjs"
+  },
+  "keywords": [
+    "mcp",
+    "workflow",
+    "engine"
+  ],
+  "license": "ISC",
+  "packageManager": "pnpm@10.30.3",
+  "devDependencies": {
+    "typescript": "^6.0.3"
+  }
+}
